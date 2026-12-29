@@ -1,193 +1,100 @@
-Smart Wishlist Experience
+# ZARIYAH — Smart Wishlist & Jewellery Discovery Experience
 
-A mobile-first jewellery shopping prototype designed to solve two common e-commerce problems: slow browsing experiences and unreliable wishlist functionality.
+A mobile-first, India-first fashion jewellery shopping prototype inspired by quiet editorial craft. Built around an 8-piece sample catalog across `Earrings`, `Necklaces`, `Rings`, and `Bracelets` with transparent `₹` pricing, persistent multi-collection wishlists, price-drop & stock tracking, local wishlist sharing, smart search, and rule-based personalised discovery.
 
-Wishora focuses on making product discovery faster, saving products reliably, and moving from wishlist to shopping bag with minimal friction.
+> **Prototype note:** Product imagery, `previousPrice` markdowns, stock statuses, notifications, and recommendation logic run locally using sample data and browser `localStorage`. Cross-device wishlist sharing, live inventory/pricing alerts, user accounts, checkout, and payments require a backend.
 
+---
 
-Overview
+## Features
 
-V1 frontend prototype built to demonstrate how a better wishlist experience can improve shopping continuity and usability.
+### Storefront & Wishlist Core (V1)
 
-The project focuses on simplicity, performance, and functional interactions rather than unnecessary features.
+- **Editorial Home & Collection:** Responsive mobile-first (`390 × 844`) and desktop storefront featuring a hero showcase, category shortcuts, product listing grid, and detailed product pages.
+- **Persistent Wishlist & Resilient Media:** Instant heart save/remove synced to `localStorage`, skeleton loading placeholders, pre-hydration image load checks, and bespoke SVG fallbacks when images fail to load.
+- **Quick Add to Bag & Cart:** One-tap `+` action on cards, `Add to Bag` inside Wishlist and Product Detail views, quantity steppers, item removal, live `₹` subtotal/total calculation, and centered non-blocking confirmation overlays.
 
+### Smart Wishlist & Engagement (V2)
 
-Problem Statement
+- **Multiple Wishlists:** Default collections (`All Saved`, `Wedding`, `Daily Wear`, `Party Wear`) with create, rename, and delete controls for custom collections, duplicate prevention, and cross-collection moving.
+- **Recently Viewed & Sorting:** Automatically tracks opened products (deduplicated, latest first, capped at 8) alongside `Newest first`, `Price: Low to High`, and `Price: High to Low` sorting and category filtering.
+- **Price Drop & Stock Availability:** Sample `previousPrice` vs. current `price` fields display circular price-drop badges, strikethrough pricing, and savings labels. Out-of-stock pieces remain saveable and include a locally persisted **Notify Me** toggle.
+- **Local Wishlist Sharing:** Generates a read-only shareable URL encoding only the collection title and product IDs (no private user details), with copy-link action, in-app preview, and graceful handling for invalid links.
+- **Notification Centre:** Dedicated notifications screen displaying sample price-drop and availability updates, active local restock alerts, and persisted read/unread status.
 
-Customers often experience friction while shopping online:
+### Personalised Shopping & Discovery (V3)
 
-Apps take too long to load.
+Transparent, client-side rule-based logic powered by local browsing history, wishlist activity, and user preferences (no AI/ML APIs):
 
-Saved wishlist products disappear.
+- **Recommended for You:** Ranked picks on Home with plain-language reason labels (e.g., *Based on your wishlist*, *Matches your preferences*, *Within your budget*) while excluding items already in the bag.
+- **Similar Pieces:** Product Detail recommendations prioritising shared category, occasion, and style tags.
+- **Discover by Occasion:** Direct discovery flows for `Wedding`, `Party Wear`, `Office Wear`, `Daily Wear`, and `Festive Collection`.
+- **Smart Search & Multi-Filters:** Keyword search across name, category, description, occasions, and style tags combined with Category, Occasion, Style, and Price Range filters.
+- **Shopping Preferences & Insights:** Optional preference editor (categories, styles, occasions, price range) and a local **Shopping Insights** screen displaying real saved counts, recently viewed items, explored categories/occasions, collections breakdown, and active restock alerts.
 
-Product images fail to load.
+---
 
-Navigation feels slow or unresponsive.
+## Tech Stack
 
-Adding saved products to the cart takes unnecessary steps.
+- **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS 4, Lucide Icons
+- **State & Persistence:** Browser `localStorage` (preserves V1 wishlist and bag storage keys for backward compatibility)
+- **Testing:** Node.js built-in test runner (`node:test`) with `tsx` for pure state, sharing, search, and recommendation logic
+- **Environment:** Static SPA — zero required API keys, secrets, or backend dependencies
 
-These issues interrupt the shopping journey and reduce customer confidence.
+---
 
+## Project Structure
 
-Proposed Solution
+```text
+├── public/                 # Static assets
+├── src/
+│   ├── assets/images/      # Studio jewellery photography (copied to dist/ on build)
+│   ├── components/         # Reusable cards, header, mobile nav & V1/V2/V3 views
+│   ├── data/               # Sample catalog, occasions, style tags, default lists & alerts
+│   ├── utils/              # Pure V1/V2/V3 logic & unit tests (*.test.ts)
+│   ├── App.tsx             # Root state orchestration, share URL routing & persistence
+│   ├── index.css           # Tailwind CSS v4 theme tokens & motion rules
+│   └── types.ts            # Shared TypeScript interfaces
+├── index.html              # Fonts & metadata
+├── vite.config.ts          # Asset copy plugin & Render preview host allowlist
+└── package.json            # Dependencies & scripts
+```
 
-Wishora introduces a simple and reliable wishlist experience with:
+---
 
-Persistent wishlist functionality.
+## Local Development
 
-Instant save and remove actions.
+**Requirements:** Node.js `>= 22.12.0` (or `^20.19.0`)
 
-Fast product browsing.
+```bash
+npm install --include=dev
+npm run dev
+```
 
-Product image loading with fallback handling.
+App runs at `http://localhost:3000`.
 
-Quick Add to Bag functionality.
+### Available Scripts
 
-Persistent shopping bag.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server on port `3000` |
+| `npm run build` | Build the production bundle into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run TypeScript type-checking (`tsc --noEmit`) |
+| `npx --yes tsx --test src/utils/storeLogic.test.ts src/utils/v2v3Logic.test.ts` | Run all 21 unit tests for V1, V2, and V3 logic |
 
-Responsive mobile-first interface.
+---
 
+## Deployment (Render)
 
-V1 Features
+No environment secrets or API keys are required.
 
-Feature
-
-Description
-
-Home
-
-Browse jewellery collections
-
-Product Listing
-
-View products with prices and images
-
-Wishlist
-
-Save and remove favourite products
-
-Persistent Storage
-
-Retain saved products using localStorage
-
-Quick Add to Bag
-
-Add wishlist products directly to cart
-
-Shopping Bag
-
-Manage quantities and calculate totals
-
-Responsive UI
-
-Mobile and desktop support
-
-
-Tech Stack
-
-React
-
-TypeScript
-
-HTML5
-
-CSS3
-
-localStorage
-
-
-User Flow
-
-User opens the Home screen.
-
-Browses jewellery products.
-
-Saves a favourite product using the heart icon.
-
-Opens the Wishlist.
-
-Views previously saved products.
-
-Adds a product directly to the Shopping Bag.
-
-Manages cart quantity and items.
-
-Performance Focus
-
-The prototype prioritises:
-
-Lightweight components.
-
-Responsive interactions.
-
-Optimised image loading.
-
-Lazy loading for product images.
-
-Reduced unnecessary rendering.
-
-Persistent client-side storage.
-
-
-Future Scope
-
-V2 – Enhanced Shopping Experience
-
-Multiple wishlists.
-
-Price-drop alerts.
-
-Back-in-stock notifications.
-
-Wishlist sharing.
-
-
-V3 – Personalised Shopping
-
-Personalised product recommendations.
-
-Shopping behaviour insights.
-
-Smarter product discovery.
-
-Project Status
-
-Version: V1
-Type: Working frontend prototype
-Focus: Wishlist reliability and shopping experience improvement.
-
-
-Business Impact
-
-The proposed V1 improvements aim to reduce shopping friction and improve customer engagement.
-
-Target Impact After Launch
-
-Business Metric
-
-Expected Improvement
-
-Wishlist-to-Add-to-Cart Conversion
-
-+5–10%
-
-Customer Retention
-
-+5–15%
-
-How V1 Aims to Improve These Metrics
-
-Better Wishlist Reliability: Helps customers revisit saved products without losing them.
-
-Faster Product Browsing: Reduces friction during product discovery.
-
-Quick Add to Bag: Makes it easier to move from product consideration to purchase.
-
-Consistent Shopping Experience: Encourages customers to return and continue shopping.
-
-
-Author
-
-Created as a Product Management and frontend prototyping project.
-
-Building a simpler, faster and more reliable shopping experience – one wishlist at a time.
+- **Static Site (Recommended):**
+  - Build Command: `npm install && npm run build`
+  - Publish Directory: `dist`
+  - Environment Variables: *(none)*
+  - Optional Rewrite: `/*` → `/index.html` (`Rewrite`)
+- **Web Service:**
+  - Build Command: `npm install && npm run build`
+  - Start Command: `npx vite preview --host 0.0.0.0 --port $PORT`
+  - Environment Variables: `NODE_ENV=production`
