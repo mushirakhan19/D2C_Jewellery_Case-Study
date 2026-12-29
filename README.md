@@ -82,6 +82,7 @@ Responsive UI
 
 Mobile and desktop support
 
+
 Tech Stack
 
 React
@@ -93,6 +94,7 @@ HTML5
 CSS3
 
 localStorage
+
 
 User Flow
 
@@ -153,6 +155,35 @@ Project Status
 Version: V1
 Type: Working frontend prototype
 Focus: Wishlist reliability and shopping experience improvement.
+
+
+Business Impact
+
+The proposed V1 improvements aim to reduce shopping friction and improve customer engagement.
+
+Target Impact After Launch
+
+Business Metric
+
+Expected Improvement
+
+Wishlist-to-Add-to-Cart Conversion
+
++5–10%
+
+Customer Retention
+
++5–15%
+
+How V1 Aims to Improve These Metrics
+
+Better Wishlist Reliability: Helps customers revisit saved products without losing them.
+
+Faster Product Browsing: Reduces friction during product discovery.
+
+Quick Add to Bag: Makes it easier to move from product consideration to purchase.
+
+Consistent Shopping Experience: Encourages customers to return and continue shopping.
 
 
 Author
