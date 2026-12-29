@@ -1,4 +1,4 @@
-# ZARIYAH — Smart Wishlist & Jewellery Discovery Experience
+Smart Wishlist & Jewellery Discovery Experience
 
 A mobile-first, India-first fashion jewellery shopping prototype inspired by quiet editorial craft. Built around an 8-piece sample catalog across `Earrings`, `Necklaces`, `Rings`, and `Bracelets` with transparent `₹` pricing, persistent multi-collection wishlists, price-drop & stock tracking, local wishlist sharing, smart search, and rule-based personalised discovery.
 
