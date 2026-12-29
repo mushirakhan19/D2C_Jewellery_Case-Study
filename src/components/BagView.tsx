@@ -219,7 +219,7 @@ export function BagView({
             </button>
 
             <p className="mt-4 text-[12px] leading-relaxed text-[#6B645B]">
-              V1 prototype preview — checkout and payment processing are not enabled.
+              Prototype preview — checkout and payment processing are not enabled.
             </p>
           </aside>
         </div>
