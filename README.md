@@ -106,29 +106,6 @@ Adds a product directly to the Shopping Bag.
 
 Manages cart quantity and items.
 
-Project Structure
-
-wishora-wishlist-v1/
-│
-├── public/
-│   └── assets/
-│
-├── src/
-│   ├── components/
-│   ├── pages/
-│   ├── data/
-│   ├── hooks/
-│   ├── utils/
-│   ├── App.tsx
-│   └── main.tsx
-│
-├── index.html
-├── package.json
-├── tsconfig.json
-└── README.md
-
-Note: The folder structure above is the intended organisation; adjust it to match the actual generated project.
-
 Performance Focus
 
 The prototype prioritises:
