@@ -4,11 +4,13 @@ A mobile-first jewellery shopping prototype designed to solve two common e-comme
 
 Wishora focuses on making product discovery faster, saving products reliably, and moving from wishlist to shopping bag with minimal friction.
 
+
 Overview
 
-Wishora is a V1 frontend prototype built to demonstrate how a better wishlist experience can improve shopping continuity and usability.
+V1 frontend prototype built to demonstrate how a better wishlist experience can improve shopping continuity and usability.
 
 The project focuses on simplicity, performance, and functional interactions rather than unnecessary features.
+
 
 Problem Statement
 
@@ -25,6 +27,7 @@ Navigation feels slow or unresponsive.
 Adding saved products to the cart takes unnecessary steps.
 
 These issues interrupt the shopping journey and reduce customer confidence.
+
 
 Proposed Solution
 
@@ -43,6 +46,7 @@ Quick Add to Bag functionality.
 Persistent shopping bag.
 
 Responsive mobile-first interface.
+
 
 V1 Features
 
@@ -122,6 +126,7 @@ Reduced unnecessary rendering.
 
 Persistent client-side storage.
 
+
 Future Scope
 
 V2 – Enhanced Shopping Experience
@@ -133,6 +138,7 @@ Price-drop alerts.
 Back-in-stock notifications.
 
 Wishlist sharing.
+
 
 V3 – Personalised Shopping
 
